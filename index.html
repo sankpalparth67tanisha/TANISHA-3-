@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Tanisha 🤍</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(180deg, #0f0f14, #1c1c28);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: "Georgia", serif;
+    overflow: hidden;
+}
+
+/* Soft glow behind flowers */
+body::before {
+    content: "";
+    position: absolute;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(255,255,255,0.18), transparent 70%);
+    filter: blur(40px);
+}
+
+.container {
+    text-align: center;
+    position: relative;
+    z-index: 2;
+    padding: 20px;
+}
+
+/* Bouquet area */
+.flowers {
+    position: relative;
+    width: 320px;
+    height: 360px;
+    margin: auto;
+}
+
+/* Individual lilies */
+.lily {
+    position: absolute;
+    width: 220px;
+    bottom: 0;
+    opacity: 0;
+    filter: drop-shadow(0 20px 35px rgba(255,255,255,0.35));
+    transform: translateY(80px) scale(0.9);
+    animation: bloom 3s ease forwards, float 6s ease-in-out infinite;
+}
+
+.lily.left {
+    left: -20px;
+    animation-delay: 0.5s;
+}
+
+.lily.right {
+    right: -20px;
+    animation-delay: 1.2s;
+}
+
+@keyframes bloom {
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes float {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+    100% { transform: translateY(0); }
+}
+
+/* Message */
+.message {
+    margin-top: 40px;
+    color: #f6f3f7;
+    opacity: 0;
+    animation: fadeIn 3s ease forwards;
+    animation-delay: 4s;
+    max-width: 380px;
+    margin-inline: auto;
+}
+
+.name {
+    font-size: 2rem;
+    margin-bottom: 12px;
+    letter-spacing: 1px;
+}
+
+.text {
+    font-size: 1.25rem;
+    line-height: 1.7;
+    color: #e6dfe8;
+}
+
+.signature {
+    margin-top: 20px;
+    font-style: italic;
+    opacity: 0;
+    animation: fadeIn 3s ease forwards;
+    animation-delay: 7s;
+    color: #cfc7d2;
+}
+
+@keyframes fadeIn {
+    to { opacity: 1; }
+}
+
+/* Falling soft light particles */
+.spark {
+    position: absolute;
+    top: -20px;
+    width: 6px;
+    height: 6px;
+    background: rgba(255,255,255,0.7);
+    border-radius: 50%;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh);
+        opacity: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="flowers">
+        <!-- Lily 1 -->
+        <img src="lily.png" class="lily left" alt="Lily Flower">
+
+        <!-- Lily 2 -->
+        <img src="lily.png" class="lily right" alt="Lily Flower">
+    </div>
+
+    <div class="message">
+        <div class="name">Tanisha 🤍</div>
+        <div class="text">
+            Some things don’t need noise to be beautiful.<br>
+            They bloom quietly — just like you did in my life.<br><br>
+            Your presence feels calm, rare, and effortless,<br>
+            the kind that stays even when everything else fades.<br><br>
+            These lilies aren’t just flowers,<br>
+            they’re how I see you — graceful, bright,<br>
+            and impossible to ignore.
+        </div>
+    </div>
+
+    <div class="signature">
+        — with all my heart
+    </div>
+
+</div>
+
+<script>
+for (let i = 0; i < 35; i++) {
+    let spark = document.createElement("div");
+    spark.className = "spark";
+    spark.style.left = Math.random() * 100 + "vw";
+    spark.style.animationDuration = 5 + Math.random() * 6 + "s";
+    document.body.appendChild(spark);
+}
+</script>
+
+</body>
+</html>
